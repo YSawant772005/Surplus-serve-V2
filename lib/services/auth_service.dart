@@ -3,12 +3,26 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 import '../models/user_profile.dart';
 
 class AuthService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+
+  static String? get webGoogleClientId {
+    final value = dotenv.env['GOOGLE_SIGNIN_WEB_CLIENT_ID']?.trim();
+    if (value == null || value.isEmpty || value.startsWith('your_')) return null;
+    return value;
+  }
+
+  GoogleSignIn _googleSignIn() {
+    if (kIsWeb && webGoogleClientId != null) {
+      return GoogleSignIn(clientId: webGoogleClientId);
+    }
+    return GoogleSignIn();
+  }
 
   // ---------------- CURRENT USER ----------------
   User? get currentUser => _auth.currentUser;
@@ -41,9 +55,12 @@ class AuthService {
 
   // ---------------- GOOGLE SIGN IN ----------------
   Future<UserCredential> signInWithGoogle() async {
+    if (kIsWeb && webGoogleClientId == null) {
+      throw 'Google sign-in needs a web client ID. Use email/password for this demo.';
+    }
     try {
       final GoogleSignInAccount? googleUser =
-          await GoogleSignIn().signIn();
+          await _googleSignIn().signIn();
 
       if (googleUser == null) {
         throw 'Google sign-in cancelled';
@@ -68,7 +85,9 @@ class AuthService {
 
   // ---------------- SIGN OUT ----------------
   Future<void> signOut() async {
-    await GoogleSignIn().signOut();
+    if (!kIsWeb || webGoogleClientId != null) {
+      await _googleSignIn().signOut();
+    }
     await _auth.signOut();
   }
 

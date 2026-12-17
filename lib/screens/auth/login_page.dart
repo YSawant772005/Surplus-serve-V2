@@ -1,5 +1,6 @@
 // lib/screens/auth/login_page.dart (FULLY FIXED VERSION)
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import '../../constants/app_colors.dart';
@@ -831,13 +832,22 @@ Future<bool> _isProfileComplete(String userId) async {
                               
                               const SizedBox(height: AppTheme.spacingXL),
                               
-                              _buildSocialLoginButton(
-                                'Continue with Google',
-                                Icons.g_mobiledata,
-                                const Color(0xFFDB4437),
-                                () => _socialLogin('google'),
-                              ),
-                              
+                              if (!kIsWeb || AuthService.webGoogleClientId != null)
+                                _buildSocialLoginButton(
+                                  'Continue with Google',
+                                  Icons.g_mobiledata,
+                                  const Color(0xFFDB4437),
+                                  () => _socialLogin('google'),
+                                )
+                              else
+                                Text(
+                                  'Google sign-in is hidden in the web demo. Use email/password.',
+                                  textAlign: TextAlign.center,
+                                  style: AppTheme.bodyS.copyWith(
+                                    color: kTextSecondary,
+                                  ),
+                                ),
+
                               const SizedBox(height: AppTheme.spacingM),
                               
                               TextButton(

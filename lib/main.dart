@@ -6,6 +6,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 import 'constants/app_constants.dart';
 import 'constants/app_theme.dart';
+import 'firebase_options.dart';
 import 'screens/auth/auth_gate.dart';
 import 'services/debug_fcm.dart';
 
@@ -33,7 +34,13 @@ void main() async {
     if (kDebugMode) debugPrint('⚠️ .env not found — using example defaults.');
   }
 
-  await Firebase.initializeApp();
+  if (kIsWeb) {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+  } else {
+    await Firebase.initializeApp();
+  }
 
   // Never leak the FCM token in a release build.
   if (kDebugMode) {
@@ -73,7 +80,6 @@ class SurplusServeApp extends StatelessWidget {
           );
         },
       },
-      home: const AuthGate(),
     );
   }
 }

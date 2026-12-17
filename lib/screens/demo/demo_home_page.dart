@@ -270,6 +270,20 @@ class _DemoHomePageState extends State<DemoHomePage> {
               _buildMapCard(state),
               const SizedBox(height: AppTheme.spacingL),
               _buildActivityList(state),
+              const SizedBox(height: AppTheme.spacingL),
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton.icon(
+                  onPressed: () => Navigator.pushNamed(context, '/home'),
+                  icon: const Icon(Icons.dashboard_outlined),
+                  label: const Text('Open full app dashboard'),
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size(double.infinity, 52),
+                    foregroundColor: kPrimaryDark,
+                    side: const BorderSide(color: kPrimaryColor),
+                  ),
+                ),
+              ),
               const SizedBox(height: AppTheme.spacingXL),
             ],
           ),

@@ -810,6 +810,18 @@ Future<bool> _isProfileComplete(String userId) async {
                                 isLoading: _isLoading,
                                 icon: Icons.login,
                               ),
+
+                              const SizedBox(height: AppTheme.spacingM),
+
+                              AnimatedButton(
+                                text: 'Enter Demo Mode',
+                                onPressed: () {
+                                  AuthService.startDemo();
+                                  Navigator.pushReplacementNamed(context, '/home');
+                                },
+                                isLoading: false,
+                                icon: Icons.rocket_launch,
+                              ),
                               
                               const SizedBox(height: AppTheme.spacingXL),
                               

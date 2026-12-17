@@ -158,6 +158,8 @@ class _DashboardPageState extends State<DashboardPage>
 
   Future<void> _signOut() async {
     await _authService.signOut();
+    if (!mounted) return;
+    Navigator.pushReplacementNamed(context, '/');
   }
 
   @override

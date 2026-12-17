@@ -11,6 +11,23 @@ class AuthService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
+  /// Set by the demo login button. No Firebase account is required.
+  static UserProfile? demoProfile;
+  static bool get isDemo => demoProfile != null;
+
+  static void startDemo() {
+    demoProfile = UserProfile(
+      id: 'demo-user',
+      name: 'Demo User',
+      email: 'demo@surplusserve.app',
+      phone: '+10000000000',
+      address: 'Demo City',
+      role: 'NGO',
+      ngoName: 'Demo NGO',
+      createdAt: DateTime.now(),
+    );
+  }
+
   static String? get webGoogleClientId {
     final value = dotenv.env['GOOGLE_SIGNIN_WEB_CLIENT_ID']?.trim();
     if (value == null || value.isEmpty || value.startsWith('your_')) return null;
@@ -26,7 +43,7 @@ class AuthService {
 
   // ---------------- CURRENT USER ----------------
   User? get currentUser => _auth.currentUser;
-  String? get currentUserId => _auth.currentUser?.uid;
+  String? get currentUserId => demoProfile?.id ?? _auth.currentUser?.uid;
   Stream<User?> get authStateChanges => _auth.authStateChanges();
 
   // ---------------- EMAIL SIGN UP ----------------
@@ -85,6 +102,7 @@ class AuthService {
 
   // ---------------- SIGN OUT ----------------
   Future<void> signOut() async {
+    demoProfile = null;
     if (!kIsWeb || webGoogleClientId != null) {
       await _googleSignIn().signOut();
     }
@@ -95,6 +113,8 @@ class AuthService {
   Future<UserProfile?> getCurrentUserProfile() async {
     final uid = currentUserId;
     if (uid == null) return null;
+
+    if (demoProfile != null) return demoProfile;
 
     try {
       final doc =

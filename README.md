@@ -89,6 +89,26 @@ flask --app app run --debug
 
 ---
 
+## 🎮 Demo mode (no Firebase/Postgres needed)
+
+On the `demo-login` branch, open the app in Chrome and tap **Enter Demo Mode**.
+
+You get a guided two-sided walkthrough:
+
+- **Donor view** — post surplus food in four fields.
+- **NGO view** — accept nearby food and mark pickup delivered.
+- **Shared tally** — posted / accepted / pending / delivered always match on both sides.
+- **Fake live map** — tappable pins with availability popups, no API key required.
+- **Notification bell** — every post, accept and delivery fires an in-app notification.
+
+```bash
+git checkout demo-login
+flutter pub get
+flutter run -d chrome
+```
+
+---
+
 ## ✅ Polish checklist
 
 - `flutter analyze` is clean of deprecation/print warnings

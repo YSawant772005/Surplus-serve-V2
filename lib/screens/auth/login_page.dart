@@ -817,7 +817,7 @@ Future<bool> _isProfileComplete(String userId) async {
                                 text: 'Enter Demo Mode',
                                 onPressed: () {
                                   AuthService.startDemo();
-                                  Navigator.pushReplacementNamed(context, '/home');
+                                  Navigator.pushReplacementNamed(context, '/demo');
                                 },
                                 isLoading: false,
                                 icon: Icons.rocket_launch,

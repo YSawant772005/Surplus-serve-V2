@@ -5,12 +5,12 @@ import 'app_colors.dart';
 
 class AppTheme {
   // 🎨 ENHANCED COLOR PALETTE
-  static const Color primaryGradientStart = Color(0xFF4CAF50);
-  static const Color primaryGradientEnd = Color(0xFF2E7D32);
-  static const Color secondaryGradientStart = Color(0xFF03A9F4);
-  static const Color secondaryGradientEnd = Color(0xFF0288D1);
-  static const Color accentGradientStart = Color(0xFFFF7043);
-  static const Color accentGradientEnd = Color(0xFFFF5722);
+  static const Color primaryGradientStart = Color(0xFF14B8A6);
+  static const Color primaryGradientEnd = Color(0xFF0F766E);
+  static const Color secondaryGradientStart = Color(0xFF60A5FA);
+  static const Color secondaryGradientEnd = Color(0xFF2563EB);
+  static const Color accentGradientStart = Color(0xFFFBBF24);
+  static const Color accentGradientEnd = Color(0xFFF59E0B);
   
   // Background gradients
   static const LinearGradient primaryGradient = LinearGradient(

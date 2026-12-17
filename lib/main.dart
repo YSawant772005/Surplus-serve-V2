@@ -6,8 +6,10 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 import 'constants/app_constants.dart';
 import 'constants/app_theme.dart';
+import 'demo/demo_data.dart';
 import 'firebase_options.dart';
 import 'screens/auth/auth_gate.dart';
+import 'screens/demo/demo_home_page.dart';
 import 'services/debug_fcm.dart';
 
 // Services
@@ -17,6 +19,9 @@ import 'services/notification_service.dart';
 // Screens
 import 'screens/profile/profile_setup_page.dart';
 import 'screens/dashboard/dashboard_page.dart';
+
+/// Shared across the whole demo so donor and NGO views always tally.
+final demoState = DemoState();
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -68,6 +73,7 @@ class SurplusServeApp extends StatelessWidget {
       theme: AppTheme.lightTheme,
       routes: {
         '/': (context) => const AuthGate(),
+        '/demo': (context) => DemoHomePage(state: demoState),
         '/home': (context) => const DashboardPage(),
         '/dashboard': (context) => const DashboardPage(),
 

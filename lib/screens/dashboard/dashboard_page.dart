@@ -2,6 +2,7 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -593,30 +594,49 @@ class _DashboardPageState extends State<DashboardPage>
                 ),
               ],
             ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(12),
-              child: GoogleMap(
-                mapType: MapType.normal,
-                initialCameraPosition: CameraPosition(
-                  target: _currentLocation ?? const LatLng(19.2183, 72.9781),
-                  zoom: 13,
-                ),
-                onMapCreated: (GoogleMapController controller) {
-                  _mapController = controller;
-                  if (_currentLocation != null) {
-                    controller.animateCamera(
-                      CameraUpdate.newCameraPosition(
-                        CameraPosition(target: _currentLocation!, zoom: 14),
+            child: kIsWeb
+                ? Container(
+                    color: kBackgroundColor,
+                    alignment: Alignment.center,
+                    child: const Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(Icons.map_outlined,
+                            size: 42, color: kPrimaryColor),
+                        SizedBox(height: 8),
+                        Text(
+                          'Live map preview is available in Demo Mode.',
+                          style: TextStyle(color: kTextSecondary),
+                        ),
+                      ],
+                    ),
+                  )
+                : ClipRRect(
+                    borderRadius: BorderRadius.circular(12),
+                    child: GoogleMap(
+                      mapType: MapType.normal,
+                      initialCameraPosition: CameraPosition(
+                        target:
+                            _currentLocation ?? const LatLng(19.2183, 72.9781),
+                        zoom: 13,
                       ),
-                    );
-                  }
-                },
-                markers: _markers,
-                myLocationEnabled: false,
-                myLocationButtonEnabled: false,
-                zoomControlsEnabled: false,
-              ),
-            ),
+                      onMapCreated: (GoogleMapController controller) {
+                        _mapController = controller;
+                        if (_currentLocation != null) {
+                          controller.animateCamera(
+                            CameraUpdate.newCameraPosition(
+                              CameraPosition(
+                                  target: _currentLocation!, zoom: 14),
+                            ),
+                          );
+                        }
+                      },
+                      markers: _markers,
+                      myLocationEnabled: false,
+                      myLocationButtonEnabled: false,
+                      zoomControlsEnabled: false,
+                    ),
+                  ),
           ),
         ],
       ),

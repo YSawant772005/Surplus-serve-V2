@@ -1,27 +1,27 @@
 import 'package:flutter/material.dart';
 
-// Primary Colors
-const Color kPrimaryColor = Color(0xFF2E7D32);
-const Color kPrimaryLight = Color(0xFF4CAF50);
-const Color kPrimaryDark = Color(0xFF1B5E20);
+// Primary Colors — modern teal
+const Color kPrimaryColor = Color(0xFF0F766E);
+const Color kPrimaryLight = Color(0xFF14B8A6);
+const Color kPrimaryDark = Color(0xFF134E4A);
 
-// Accent Colors
-const Color kAccentColor = Color(0xFFFF6B6B);
-const Color kSecondaryColor = Color(0xFF0288D1);
+// Accent Colors — warm amber + blue
+const Color kAccentColor = Color(0xFFF59E0B);
+const Color kSecondaryColor = Color(0xFF2563EB);
 
 // Background Colors
-const Color kBackgroundColor = Color(0xFFF5F5F5);
+const Color kBackgroundColor = Color(0xFFF6F8F7);
 const Color kCardColor = Colors.white;
 
 // Text Colors
-const Color kTextPrimary = Color(0xFF212121);
-const Color kTextSecondary = Color(0xFF757575);
+const Color kTextPrimary = Color(0xFF0F172A);
+const Color kTextSecondary = Color(0xFF64748B);
 
 // Status Colors
-const Color kSuccessColor = Color(0xFF4CAF50);
-const Color kWarningColor = Color(0xFFFFA726);
-const Color kErrorColor = Color(0xFFEF5350);
-const Color kInfoColor = Color(0xFF42A5F5);
+const Color kSuccessColor = Color(0xFF10B981);
+const Color kWarningColor = Color(0xFFF59E0B);
+const Color kErrorColor = Color(0xFFEF4444);
+const Color kInfoColor = Color(0xFF3B82F6);
 
 // Gradients
 const LinearGradient kPrimaryGradient = LinearGradient(
